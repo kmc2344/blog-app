@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>検索結果</title>
+</head>
+<body>
+  <h1>検索結果：「<%= keyword %>」</h1>
+
+  <% blogs.forEach(blog => { %>
+    <div style="border:1px solid #aaa; padding:10px; margin-bottom:10px;">
+      <h2><%= blog.title %></h2>
+      <p><%= blog.createdAt %></p>
+      <p><%= blog.content %></p>
+    </div>
+  <% }); %>
+
+  <form action="/" method="GET">
+    <button type="submit">メインページへ戻る</button>
+  </form>
+
+</body>
+</html>

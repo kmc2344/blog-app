@@ -1,0 +1,38 @@
+<div class="container">
+
+  <!-- 検索ボックス -->
+  <div class="search-box">
+    <form action="/search" method="POST">
+      <input type="text" name="keyword" placeholder="キーワード検索">
+      <button type="submit">検索</button>
+    </form>
+  </div>
+
+  <!-- 投稿フォーム（カード） -->
+  <div class="card form-card">
+    <h2>新しいブログを追加</h2>
+
+    <form action="/create" method="POST">
+      <label>タイトル</label>
+      <input type="text" name="title" required>
+
+      <label>投稿日</label>
+      <input type="date" name="date" required>
+
+      <label>内容</label>
+      <textarea name="content" rows="4" required></textarea>
+
+      <button type="submit">追加</button>
+    </form>
+  </div>
+
+  <!-- 投稿一覧 -->
+  <% blogs.forEach(blog => { %>
+    <div class="card blog-card">
+      <h3><%= blog.title %></h3>
+      <p class="date">投稿日：<%= blog.createdAt %></p>
+      <p><%= blog.content %></p>
+    </div>
+  <% }) %>
+
+</div>
